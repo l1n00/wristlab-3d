@@ -1,5 +1,6 @@
 from pathlib import Path
 import shutil
+import sys
 gui=Path('Software/App/TouchGFX-GUI')
 p=gui/'simulator/Backend.hpp'
 original=Path('/work/backend.orig')
@@ -40,12 +41,18 @@ s=s[:s.index('                    if (value.type == App::Type::kActivity)')] + '
                     select41(value.keepAppId);
 ''' + s[s.index('                } else if constexpr (std::is_same_v<T, G2BEvent::UserAppIconWindow>'):]
 s=s.replace('                        sendToGui(B2GEvent::UserAppStartReq{ item->pidGUI,','''                        active41=item->pidGUI;
-                        unlink("/tmp/app.frame");
-                        if(auto f=fopen("/tmp/start.tmp","w")){
+                        unlink("app.frame");
+                        if(auto f=fopen("start.tmp","w")){
                             fprintf(f,"%s",apps41[active41-200].name);fclose(f);
-                            rename("/tmp/start.tmp","/tmp/start");
+                            rename("start.tmp","start");
                         }
                         sendToGui(B2GEvent::UserAppStartReq{ item->pidGUI,''')
+if sys.argv[1]=='stock':
+    # Keep the built-in kernel face and the original city names.
+    s=s.replace('1.9.0-it1','1.9.0').replace('watchfaceAppId=face41','watchfaceAppId=0')
+    s=s.replace('select41(face41);','select41(0);')
+    s=s.replace('if(value.type==App::Type::kClockface) ids->push_back(face41);','')
+assert 'select41(' in s and 'update41();' in s and 'active41=item' in s
 p.write_text(s)
 icons=Path('/out/icons')
 icons.mkdir(exist_ok=True)

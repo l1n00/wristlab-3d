@@ -7,6 +7,7 @@
     "stop": "node lab.mjs stop",
     "build": "node lab.mjs build",
     "test": "node watch3d/strap-test.mjs",
-    "test:apps": "node watch3d/test.mjs"
+    "test:apps": "node watch3d/test.mjs",
+    "test:profiles": "node watch3d/profiles-test.mjs"
   }
 }

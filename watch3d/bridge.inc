@@ -17,7 +17,7 @@ static constexpr uint64_t face41=0xB417DE00F9500A41ULL;
         sendToGui(B2GEvent::WatchFaceRunning{use41?41u:0u});
     }
     void update41() {
-        if(auto f=fopen("/tmp/values","r")){
+        if(auto f=fopen("values","r")){
             int bat,steps,hr,deg;
             if(fscanf(f,"%d%d%d%d",&bat,&steps,&hr,&deg)==4){
                 mBatteryLevel=bat; mSteps=steps; mHeartRate=hr; degrees41=deg;
@@ -25,13 +25,13 @@ static constexpr uint64_t face41=0xB417DE00F9500A41ULL;
                 sendToGui(B2GEvent::DailyHealth{mSteps,mFloors,mActivityMinutes,mRestingHeartRate,mAverageHeartRate});
                 sendToGui(B2GEvent::HeartRate{mHeartRate});
             }
-            fclose(f); unlink("/tmp/values");
+            fclose(f); unlink("values");
         }
         if(active41) {
-            if(unlink("/tmp/done")==0) {
+            if(unlink("done")==0) {
                 sendToGui(B2GEvent::UserAppStopped{active41});
                 active41=0;owner41=0;
-            } else if(auto f=fopen("/tmp/app.frame","rb")){
+            } else if(auto f=fopen("app.frame","rb")){
                 if(fread(temp41,1,sizeof temp41,f)==sizeof temp41 && (owner41!=active41 || memcmp(temp41,pixels41,sizeof pixels41))){
                     memcpy(pixels41,temp41,sizeof pixels41);
                     ++generation41; owner41=active41;

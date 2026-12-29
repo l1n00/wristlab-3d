@@ -14,7 +14,7 @@ add_executable(una ${files} ${platform} ${fw}/source/platform/driver/touch/SDL2T
     ${gui}/simulator/main.cpp ${gui}/simulator/qrcodegen.c
     ${libs}/Source/Components/Time/TimeZoneData.cpp ${libs}/Source/Components/Time/TimeZoneTable.cpp)
 target_include_directories(una PRIVATE /lab /custom/tre41 ${fw}/include /work/SDK/Libs/Header ${libs}/Header ${libs}/Header/Components /work/Software/ThirdParty/Nayuki ${gui}/simulator ${gui}/gui/src)
-target_compile_definitions(una PRIVATE SIMULATOR USE_BPP=8 BUILD_VERSION="1.9.0-it1")
+target_compile_definitions(una PRIVATE SIMULATOR USE_BPP=8)
 target_link_options(una PRIVATE -no-pie)
 target_link_libraries(una PRIVATE ${gui}/touchgfx/lib/linux/libtouchgfx.a SDL2 SDL2_image jpeg rt m pthread dl)
 set_source_files_properties(${gui}/generated/simulator/src/video/SoftwareMJPEGDecoder.cpp PROPERTIES INCLUDE_DIRECTORIES "${gui}/touchgfx/3rdparty/libjpeg/include")

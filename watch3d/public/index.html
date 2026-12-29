@@ -5,7 +5,13 @@
 <title>WristLab 3D · Tre dati 41</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:,">
-<header><div class="brand">WristLab <span>3D</span></div><i></i><div class="build">Kernel 1.9.0-it1</div><strong id="status">Connessione…</strong></header>
+<header><div class="brand">WristLab <span>3D</span></div><i></i>
+<nav aria-label="Firmware">
+<button data-profile="stock" aria-pressed="false">Originale</button>
+<button data-profile="custom" aria-pressed="true">Custom</button>
+<button data-profile="zephyr" aria-pressed="false">Zephyr</button>
+</nav>
+<strong id="status">Connessione…</strong></header>
 <main>
 <section>
 <div id="stage"><canvas id="screen" width="240" height="240" hidden></canvas></div>
@@ -13,7 +19,7 @@
 <div class="legend" id="hint">Trascina per ruotare · Scorri per lo zoom</div>
 </section>
 <aside>
-<small>QUADRANTE 41</small>
+<small id="version">UNA · 1.9.0-it1</small>
 <h1>Tre dati</h1>
 <div class="line"><span id="mode">Interfaccia di sistema</span><button id="reset">Riavvia</button><button id="quit" hidden>Chiudi app</button></div>
 <hr>
@@ -24,12 +30,12 @@
 <button><kbd>2</kbd>Giù <b>↓</b></button>
 <button><kbd>4</kbd>Indietro <b>←</b></button>
 </div>
-<p>Dal quadrante premi 1 per il menu, 2 per i widget o 3 per le attività.</p>
+<p id="guide"></p>
 <hr>
-<h2>Dati simulati <span>Quadrante</span></h2>
+<h2>Dati simulati <span id="sensors">Quadrante</span></h2>
 <div id="fields"></div>
 </aside>
 </main>
-<footer><span>TouchGFX · 240 × 240 px</span><span>Modello adattato da <a href="https://github.com/UNAWatch/una-hardware">UNA Watch</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
+<footer><span id="engine"></span><span>Modello adattato da <a href="https://github.com/UNAWatch/una-hardware">UNA Watch</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
 <script type="module" src="lab.js"></script>
 </html>

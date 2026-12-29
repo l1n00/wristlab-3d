@@ -45,7 +45,7 @@ function dial(){
     }
     label('UP',-60,57);label('DOWN',-120,53);label('BACK',120,54);
     label('START',41,39,'#9b9da3');label('SELECT',60,52);label('STOP',78,39,'#9b9da3');
-    c.fillStyle='#eee';c.font='bold 72px Arial';c.fillText('41',0,655);
+    c.fillStyle='#eee';c.font='bold 72px Arial';c.fillText('WL',0,655);
     for(const angle of [0,90,-90]){
         c.save();c.rotate(angle*pi/180);c.fillRect(-4,-710,8,42);c.restore();
     }

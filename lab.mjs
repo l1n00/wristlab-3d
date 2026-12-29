@@ -56,7 +56,11 @@ function prepare(force){
         run(process.execPath,'watch3d/cad.cjs');
     }
     if(force||!output('docker','image','ls','-q',image))docker('build',...platform,'-t',image,'tools');
-    const needGUI=force||!existsSync(out+'/una')||!existsSync(out+'/icons/Running60.png');
+    const needGUI=force||!existsSync(out+'/una')||!existsSync(out+'/stock')||!existsSync(out+'/icons/Running60.png');
+    if(force||!existsSync(out+'/zephyr')){
+        stop();
+        docker('build',...platform,'--output','type=local,dest=artifacts/watch3d','watch3d/zephyr');
+    }
     const needApps=force||apps.some(app=>!existsSync(out+'/apps/'+app));
     if(needGUI||needApps){
         stop();
