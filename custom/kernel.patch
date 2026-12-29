@@ -1,0 +1,26 @@
+diff --git a/Software/Libs/Source/Components/Time/TimeZoneData.cpp b/Software/Libs/Source/Components/Time/TimeZoneData.cpp
+index 222c891..9ee84c0 100644
+--- a/Software/Libs/Source/Components/Time/TimeZoneData.cpp
++++ b/Software/Libs/Source/Components/Time/TimeZoneData.cpp
+@@ -32,7 +32,7 @@ const Zone kZones[] = {
+     {"Europe/Oslo", "Oslo", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
+     {"Europe/Paris", "Paris", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
+     {"Europe/Prague", "Prague", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
+-    {"Europe/Rome", "Rome", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
++    {"Europe/Rome", "Roma", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
+     {"Europe/Stockholm", "Stockholm", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
+     {"Europe/Vienna", "Vienna", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
+     {"Europe/Warsaw", "Warsaw", "CET-1CEST,M3.5.0,M10.5.0/3", 0},
+diff --git a/Software/Utilities/Scripts/time_zones/gen_time_zone_table.py b/Software/Utilities/Scripts/time_zones/gen_time_zone_table.py
+index 4805743..f3f1eeb 100644
+--- a/Software/Utilities/Scripts/time_zones/gen_time_zone_table.py
++++ b/Software/Utilities/Scripts/time_zones/gen_time_zone_table.py
+@@ -91,7 +91,7 @@ ZONES = [
+     ("Europe", "Europe/Amsterdam", "Amsterdam"),
+     ("Europe", "Europe/Berlin", "Berlin"),
+     ("Europe", "Europe/Zurich", "Zurich"),
+-    ("Europe", "Europe/Rome", "Rome"),
++    ("Europe", "Europe/Rome", "Roma"),
+     ("Europe", "Europe/Vienna", "Vienna"),
+     ("Europe", "Europe/Prague", "Prague"),
+     ("Europe", "Europe/Warsaw", "Warsaw"),

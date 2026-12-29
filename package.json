@@ -1,0 +1,12 @@
+{
+  "name": "wristlab-3d",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node lab.mjs start",
+    "stop": "node lab.mjs stop",
+    "build": "node lab.mjs build",
+    "test": "node watch3d/strap-test.mjs",
+    "test:apps": "node watch3d/test.mjs"
+  }
+}

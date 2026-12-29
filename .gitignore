@@ -1,0 +1,16 @@
+/.cache/
+/artifacts/
+/upstream/
+node_modules/
+__pycache__/
+*.log
+*.bin
+*.ota
+*.uapp
+*.elf
+*.hex
+*.tar
+.env*
+.vscode/
+.DS_Store
+/watch3d/public/cad.json
